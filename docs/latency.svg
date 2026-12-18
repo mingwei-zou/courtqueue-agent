@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="372" viewBox="0 0 920 372">
+<title>Confirmed changes in milliseconds by stage</title>
+<rect width="920" height="372" fill="#f2f7f6" rx="14"/>
+<g font-family="system-ui, sans-serif" fill="#153840">
+<text x="32" y="40" font-size="23" font-weight="bold">Time spent on a confirmed change</text>
+<text x="32" y="68" font-size="15">Rules + SQLite  /  300 local operations  /  milliseconds</text>
+<g text-anchor="end" font-size="15" font-weight="bold">
+<text x="756" y="68" fill="#10715f">p50</text><text x="866" y="68">p95</text></g>
+<text x="32" y="104" font-size="16">Plan</text>
+<rect x="194" y="90" width="20.08" height="14" rx="3" fill="#aecaca"/>
+<rect x="194" y="90" width="10.55" height="14" rx="3" fill="#10715f"/>
+<text x="756" y="104" text-anchor="end" fill="#10715f">0.0248</text>
+<text x="866" y="104" text-anchor="end">0.0472</text>
+<text x="32" y="144" font-size="16">Read slot</text>
+<rect x="194" y="130" width="89.30" height="14" rx="3" fill="#aecaca"/>
+<rect x="194" y="130" width="37.95" height="14" rx="3" fill="#10715f"/>
+<text x="756" y="144" text-anchor="end" fill="#10715f">0.0892</text>
+<text x="866" y="144" text-anchor="end">0.2099</text>
+<text x="32" y="184" font-size="16">Write</text>
+<rect x="194" y="170" width="150.44" height="14" rx="3" fill="#aecaca"/>
+<rect x="194" y="170" width="83.09" height="14" rx="3" fill="#10715f"/>
+<text x="756" y="184" text-anchor="end" fill="#10715f">0.1953</text>
+<text x="866" y="184" text-anchor="end">0.3536</text>
+<text x="32" y="224" font-size="16">Verify roster</text>
+<rect x="194" y="210" width="73.09" height="14" rx="3" fill="#aecaca"/>
+<rect x="194" y="210" width="39.61" height="14" rx="3" fill="#10715f"/>
+<text x="756" y="224" text-anchor="end" fill="#10715f">0.0931</text>
+<text x="866" y="224" text-anchor="end">0.1718</text>
+<text x="32" y="264" font-size="16">Other</text>
+<rect x="194" y="250" width="59.01" height="14" rx="3" fill="#aecaca"/>
+<rect x="194" y="250" width="30.12" height="14" rx="3" fill="#10715f"/>
+<text x="756" y="264" text-anchor="end" fill="#10715f">0.0708</text>
+<text x="866" y="264" text-anchor="end">0.1387</text>
+<text x="32" y="304" font-size="16">Total</text>
+<rect x="194" y="290" width="412.00" height="14" rx="3" fill="#aecaca"/>
+<rect x="194" y="290" width="210.38" height="14" rx="3" fill="#10715f"/>
+<text x="756" y="304" text-anchor="end" fill="#10715f">0.4945</text>
+<text x="866" y="304" text-anchor="end">0.9684</text>
+<text x="32" y="348" font-size="14">One client. Totals measured per request. Human wait time and HTTP excluded.</text></g></svg>
