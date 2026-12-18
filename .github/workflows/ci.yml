@@ -1,0 +1,63 @@
+name: Test booking behavior
+
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16-alpine
+        ports: ["5432:5432"]
+        env:
+          POSTGRES_USER: courtqueue
+          POSTGRES_PASSWORD: courtqueue
+          POSTGRES_DB: courtqueue
+        options: >-
+          --health-cmd "pg_isready -U courtqueue"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Offline agent and SQL checks
+        run: |
+          python -m unittest discover -v
+          python -m court_agent.app evaluate --out runs/ci.json
+          python - <<'PY'
+          import json
+          with open('runs/ci.json') as file:
+              metrics = json.load(file)['summary']
+          assert metrics['total'] == 120
+          assert metrics['success'] >= 114 and metrics['false_success'] == 0
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: mingwei-zou/courtqueue
+          ref: af5d284292811eb34b2918c6a8e75fefb36a5f1a
+          path: backend
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Verify promotion and retries with Spring and PostgreSQL
+        run: |
+          mvn -B -ntp -f backend/pom.xml package -DskipTests
+          java -jar backend/target/courtqueue-1.0.0.jar --server.address=127.0.0.1 > backend.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          export COURT_TEST_URL=http://127.0.0.1:8080
+          curl -fsS --retry 20 --retry-delay 2 --retry-connrefused "$COURT_TEST_URL/api/slots?date=2027-06-07" >/dev/null || { cat backend.log; exit 1; }
+          python -m unittest tests.test_live -v
+
