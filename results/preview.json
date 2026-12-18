@@ -1,0 +1,52 @@
+{
+  "mode": "preview",
+  "model": null,
+  "workload": [
+    "Check court 1 tomorrow at 7 pm.",
+    "How does the waitlist work?"
+  ],
+  "runs": [
+    {
+      "concurrency": 1,
+      "requests": 300,
+      "warmup": 2,
+      "warmup_errors": 0,
+      "elapsed_seconds": 0.441983,
+      "errors": 0,
+      "error_counts": {},
+      "correct": 300,
+      "qps": 678.76,
+      "success_per_minute": 40725.51,
+      "p50_ms": 1.193,
+      "p95_ms": 2.8
+    },
+    {
+      "concurrency": 4,
+      "requests": 300,
+      "warmup": 4,
+      "warmup_errors": 0,
+      "elapsed_seconds": 0.264073,
+      "errors": 0,
+      "error_counts": {},
+      "correct": 300,
+      "qps": 1136.05,
+      "success_per_minute": 68162.92,
+      "p50_ms": 3.032,
+      "p95_ms": 7.227
+    },
+    {
+      "concurrency": 16,
+      "requests": 300,
+      "warmup": 16,
+      "warmup_errors": 0,
+      "elapsed_seconds": 0.25183,
+      "errors": 0,
+      "error_counts": {},
+      "correct": 300,
+      "qps": 1191.28,
+      "success_per_minute": 71476.73,
+      "p50_ms": 11.656,
+      "p95_ms": 23.874
+    }
+  ]
+}
