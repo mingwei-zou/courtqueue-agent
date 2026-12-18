@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 356" width="1024" height="356" role="img" aria-labelledby="title desc">
+  <title id="title">Two requests, one court</title>
+  <desc id="desc">Alice books. Bob joins the waitlist. Retrying Bob's request doesn't duplicate the ticket. Alice cancels and Bob is promoted. A fresh read shows the current owner even if Bob replays an old receipt.</desc>
+  <rect width="1024" height="356" rx="20" fill="#102b31"/>
+  <g font-family="system-ui, sans-serif" fill="#f5fafa">
+    <text x="37" y="52" font-weight="650" font-size="28">Two requests, one court</text>
+    <text x="984" y="49" font-size="16" text-anchor="end" fill="#9ce6c8">Court 1  /  19:00  /  07 Jun 2027</text>
+    <g fill="#b2cace" font-size="14" font-weight="600" letter-spacing="1.1">
+      <text x="37" y="99">CONFIRMED ACTION</text>
+      <text x="393" y="99">COURT OWNER</text>
+      <text x="577" y="99">WAITLIST</text>
+      <text x="757" y="99">AGENT RESPONSE</text>
+    </g>
+    <path stroke="#37545b" d="M36 114 H988 M36 157 H988 M36 200 H988 M36 243 H988 M36 286 H988"/>
+    <rect x="26" y="290" width="972" height="44" rx="8" fill="#1d474b"/>
+    <g font-size="17">
+      <text x="37" y="142">01   Alice joins</text><text x="393" y="142">Alice</text><text x="577" y="142" fill="#b2cace">Empty</text><text x="757" y="142">Booked</text>
+      <text x="37" y="185">02   Bob joins</text><text x="393" y="185">Alice</text><text x="577" y="185">Bob</text><text x="757" y="185">Queued, position 1</text>
+      <text x="37" y="228">03   Bob retries the same request</text><text x="393" y="228">Alice</text><text x="577" y="228">Bob</text><text x="757" y="228">Queued, position 1</text>
+      <text x="37" y="271">04   Alice cancels</text><text x="393" y="271">Bob</text><text x="577" y="271" fill="#b2cace">Empty</text><text x="757" y="271">Cancelled for Alice</text>
+      <g fill="#88efbd" font-weight="600">
+        <text x="37" y="318">05   Bob replays his original join</text><text x="393" y="318">Bob</text><text x="577" y="318">Empty</text><text x="757" y="318">Booked on readback</text>
+      </g>
+    </g>
+  </g>
+</svg>
