@@ -1,0 +1,172 @@
+{
+  "runtime": "llama.cpp b13435 (0c93da0d7), CPU only, 6 threads, 4 slots, total context 4096, cache 128 MiB, seed 42",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "artifact": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "test_prompts_sha256": "a3be665894763a9a50f4d425dd64530326e6d761499e18e97d6e35592d8b99ab",
+  "summary": {
+    "total": 120,
+    "success": 88,
+    "correct_actions": 91,
+    "exact_plans": 88,
+    "correct_rosters": 108,
+    "false_success": 0,
+    "rejected_proposals": 6,
+    "by_group": {
+      "clarification": 16,
+      "contention": 24,
+      "recovery": 24,
+      "routine": 24
+    }
+  },
+  "field_mismatches_including_missing_plans": {
+    "action": 29,
+    "day": 0,
+    "court": 4,
+    "hour": 6
+  },
+  "missing_plans": 0,
+  "example_error": {
+    "text": "How does the waiting list work?",
+    "expected": {
+      "action": "rules",
+      "day": null,
+      "court": null,
+      "hour": null
+    },
+    "predicted": {
+      "action": "check",
+      "day": null,
+      "court": null,
+      "hour": null
+    },
+    "status": "clarify"
+  },
+  "confusions": {
+    "rules -> check": 4,
+    "clarify -> join": 4,
+    "join -> check": 11,
+    "cancel -> join": 6,
+    "rules -> cancel": 2,
+    "clarify -> rules": 1,
+    "clarify -> check": 1
+  },
+  "correct_action_wrong_arguments": [
+    {
+      "text": "Book court 1 at 16:30 today.",
+      "expected": {
+        "action": "join",
+        "day": "today",
+        "court": 1,
+        "hour": null
+      },
+      "predicted": {
+        "action": "join",
+        "day": "today",
+        "court": 1,
+        "hour": 16
+      },
+      "status": "clarify",
+      "write_attempts": 0
+    },
+    {
+      "text": "Is there availability 2027-06-10 at 6:00 PM?",
+      "expected": {
+        "action": "check",
+        "day": "2027-06-10",
+        "court": null,
+        "hour": 18
+      },
+      "predicted": {
+        "action": "check",
+        "day": "2027-06-10",
+        "court": 2,
+        "hour": 18
+      },
+      "status": "clarify",
+      "write_attempts": 0
+    },
+    {
+      "text": "Is there availability 2027-06-10 at 9:00 PM?",
+      "expected": {
+        "action": "check",
+        "day": "2027-06-10",
+        "court": null,
+        "hour": 21
+      },
+      "predicted": {
+        "action": "check",
+        "day": "2027-06-10",
+        "court": 2,
+        "hour": 21
+      },
+      "status": "clarify",
+      "write_attempts": 0
+    }
+  ],
+  "streaming": {
+    "mode": "stream",
+    "model": "qwen25",
+    "workload": [
+      "Check court 1 tomorrow at 7 pm.",
+      "How does the waitlist work?"
+    ],
+    "runs": [
+      {
+        "concurrency": 1,
+        "requests": 16,
+        "warmup": 2,
+        "warmup_errors": 0,
+        "elapsed_seconds": 12.086479,
+        "errors": 0,
+        "error_counts": {},
+        "correct": 8,
+        "qps": 1.32,
+        "success_per_minute": 39.71,
+        "p50_ms": 721.557,
+        "p95_ms": 932.674,
+        "ttft_samples": 16,
+        "ttft_p50_ms": 114.328,
+        "ttft_p95_ms": 151.563,
+        "completion_tokens_per_second": 40.38
+      },
+      {
+        "concurrency": 4,
+        "requests": 16,
+        "warmup": 4,
+        "warmup_errors": 0,
+        "elapsed_seconds": 6.526574,
+        "errors": 0,
+        "error_counts": {},
+        "correct": 8,
+        "qps": 2.45,
+        "success_per_minute": 73.55,
+        "p50_ms": 1549.835,
+        "p95_ms": 1797.319,
+        "ttft_samples": 16,
+        "ttft_p50_ms": 88.126,
+        "ttft_p95_ms": 126.236,
+        "completion_tokens_per_second": 74.77
+      },
+      {
+        "concurrency": 16,
+        "requests": 16,
+        "warmup": 16,
+        "warmup_errors": 0,
+        "elapsed_seconds": 6.524265,
+        "errors": 0,
+        "error_counts": {},
+        "correct": 8,
+        "qps": 2.45,
+        "success_per_minute": 73.57,
+        "p50_ms": 3544.071,
+        "p95_ms": 6512.829,
+        "ttft_samples": 16,
+        "ttft_p50_ms": 1942.081,
+        "ttft_p95_ms": 5099.966,
+        "completion_tokens_per_second": 74.8
+      }
+    ]
+  }
+}
